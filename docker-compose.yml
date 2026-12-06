@@ -6,7 +6,7 @@ services:
     container_name: devhub
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "27018:27018"
     volumes:
       - mongodata:/data/db
 
@@ -17,9 +17,9 @@ services:
     depends_on:
       - mongo
     ports:
-      - "8081:8081"
+      - "8082:8082"
     environment:
-      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27018/
       ME_CONFIG_BASICAUTH: "false"
 
 volumes:
